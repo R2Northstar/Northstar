@@ -1531,7 +1531,7 @@ void function TriggerConnectToServerCallbacks( ServerInfo ornull targetServer = 
 	}
 }
 
-const array<string> CORE_MODS = [ "Northstar.Client", "Northstar.Coop", "Northstar.CustomServers", "Northstar.Custom" ]
+const array<string> CORE_MODS = [ "Northstar.Client", "Northstar.CustomServers", "Northstar.Custom" ]
 bool function IsCoreMod( string modName )
 {
 	return CORE_MODS.find( modName ) != -1
