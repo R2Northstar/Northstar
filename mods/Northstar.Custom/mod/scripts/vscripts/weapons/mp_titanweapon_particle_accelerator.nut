@@ -109,12 +109,17 @@ void function OnWeaponActivate_titanweapon_particle_accelerator( entity weapon )
 		if ( !( "lastZoomState" in weapon.s ) )
 			weapon.s.lastZoomState <- false
 
-		if ( weapon.IsWeaponInAds() != weapon.s.lastZoomState )
+		if ( GetCurrentPlaylistVarInt( "titan_particle_accelerator_ads_activation_fix", 1 ) == 1 )
 		{
-			if ( weapon.IsWeaponInAds() )
-				OnWeaponStartZoomIn_titanweapon_particle_accelerator( weapon )
-			else
-				OnWeaponStartZoomOut_titanweapon_particle_accelerator( weapon )
+			bool inADS = weapon.IsWeaponInAds()
+
+			if ( inADS != weapon.s.lastZoomState )
+			{
+				if ( inADS )
+					OnWeaponStartZoomIn_titanweapon_particle_accelerator( weapon )
+				else
+					OnWeaponStartZoomOut_titanweapon_particle_accelerator( weapon )
+			}
 		}
 	#endif
 
@@ -257,8 +262,10 @@ int function PROTO_GetHeatMeterCharge( entity weapon )
 		if ( !IsValid( soul ) )
 			return
 
-		if ( ( IsSingleplayer() || SoulHasPassive( soul, ePassives.PAS_ION_WEAPON ) ) &&
-			IsCriticalHit( attacker, victim, DamageInfo_GetHitBox( damageInfo ), DamageInfo_GetDamage( damageInfo ), DamageInfo_GetDamageType( damageInfo ) ) )
+		if (
+			( IsSingleplayer() || SoulHasPassive( soul, ePassives.PAS_ION_WEAPON ) ) &&
+			IsCriticalHit( attacker, victim, DamageInfo_GetHitBox( damageInfo ), DamageInfo_GetDamage( damageInfo ), DamageInfo_GetDamageType( damageInfo ) )
+		)
 		{
 			array<string> mods = inflictor.ProjectileGetMods()
 			if ( mods.contains( "proto_particle_accelerator" ) )
