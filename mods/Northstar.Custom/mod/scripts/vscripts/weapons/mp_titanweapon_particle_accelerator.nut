@@ -109,7 +109,7 @@ void function OnWeaponActivate_titanweapon_particle_accelerator( entity weapon )
 		if ( !( "lastZoomState" in weapon.s ) )
 			weapon.s.lastZoomState <- false
 
-		if ( GetCurrentPlaylistVarInt( "titan_particle_accelerator_ads_activation_fix", 1 ) == 1 )
+		if ( GetCurrentPlaylistVarInt( "titan_particle_accelerator_zoom_callback_fix", 1 ) == 1 )
 		{
 			bool inADS = weapon.IsWeaponInAds()
 
