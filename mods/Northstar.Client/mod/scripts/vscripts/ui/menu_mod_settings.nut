@@ -1041,7 +1041,7 @@ void function ModSettings_AddSliderSetting( string conVar, string displayName, f
 	data.displayName = displayName
 	data.type = "float"
 	data.sliderEnabled = true
-	data.forceClamp = false
+	data.forceClamp = forceClamp
 	data.min = min
 	data.max = max
 	data.stepSize = stepSize
@@ -1102,6 +1102,7 @@ void function OnSliderChange( var button )
 	{
 		int mod = int( RoundToNearestInt( val % c.stepSize / c.stepSize ) )
 		val = ( int( val / c.stepSize ) + mod ) * c.stepSize
+		val = clamp( val, c.min, c.max )
 	}
 	SetConVarFloat( c.conVar, val )
 	MS_Slider_SetValue( file.sliders[ int( Hud_GetScriptID( Hud_GetParent( textPanel ) ) ) ], val )
