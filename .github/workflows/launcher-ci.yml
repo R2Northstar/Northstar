@@ -26,6 +26,11 @@ jobs:
           submodules: 'true'
       - name: Setup msvc
         uses: ilammy/msvc-dev-cmd@9903b5ddb96b67d8ff27924e76011983224cfee5
+      # The runner's LLVM can be too old for its Visual Studio
+      - name: Setup clang
+        if: ${{ matrix.config.cc == 'clang-cl' }}
+        shell: bash
+        run: echo "${VCINSTALLDIR}Tools\Llvm\x64\bin" >> $GITHUB_PATH
       - name: Configure cmake
         run: cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE:STRING="${{ env.BUILD_PROFILE }}"
       - name: Setup resource file version
